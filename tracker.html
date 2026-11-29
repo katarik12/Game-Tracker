@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameTrack | Your Gaming Library</title>
+  <link rel="stylesheet" href="Tracker.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-icon">G</span>
+        <span>Game<span class="purple">Track</span></span>
+      </a>
+
+      <p class="nav-heading">MENU</p>
+      <nav class="nav-links">
+        <button class="nav-link active" data-view="all"><span>▦</span> Dashboard</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="team-tag">🍍 Built by Team Pineapple(ananas😘)</div>
+        <p>Every game in one place.</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">APKI PERSONAL GAME LIBRARY</p>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <button class="primary-btn" id="open-modal">＋ Add a game</button>
+      </header>
+
+      <section class="welcome-card" background-image=>
+        <div>
+          <p class="eyebrow light">WELCOME BACK , GAMER😁😁</p>
+          <h2>Your next adventure<br>starts here.</h2>
+          <p class="welcome-copy">Beat the backlog. Level up your library . Play your way.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true">🎮</div>
+      </section>
+
+      <section class="stats-grid" aria-label="Game statistics">
+        <article class="stat-card">
+          <div class="stat-top"><span>Total games</span><span class="stat-icon">▦</span></div>
+          <strong id="total-count">0</strong>
+          <small>In your library</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Currently playing</span><span class="stat-icon">▶</span></div>
+          <strong id="playing-count">0</strong>
+          <small>Games in progress</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Want to play</span><span class="stat-icon">♡</span></div>
+          <strong id="wishlist-count">0</strong>
+          <small>Waiting in your backlog</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Completed</span><span class="stat-icon">✓</span></div>
+          <strong id="completed-count">0</strong>
+          <small>Finished adventures</small>
+        </article>
+      </section>
+
+      <section class="library-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR COLLECTION</p>
+            <h2 id="library-title">My Library</h2>
+          </div>
+          <div class="tools">
+            <label class="search-box">
+              <span>⌕</span>
+              <input id="search-input" type="search" placeholder="Search games..." aria-label="Search games">
+            </label>
+            <select id="genre-filter" aria-label="Filter by genre">
+              <option value="all">All genres</option>
+              <option>Action</option>
+              <option>Adventure</option>
+              <option>Horror</option>
+              <option>RPG</option>
+              <option>Racing</option>
+              <option>Sports</option>
+              <option>Strategy</option>
+              <option>FPS</option>
+              <option>Soulsborne</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div id="game-grid" class="game-grid"></div>
+        <div id="empty-state" class="empty-state hidden">
+          <div class="empty-icon">🎮</div>
+          <h3>No games found</h3>
+          <p>Add a game to your library or try a different search.</p>
+          <button class="primary-btn" id="empty-add-btn">Add your first game</button>
+        </div>
+      </section>
+
+      <footer>GameTrack <span>•</span> Made with 🍍 by Team Pineapple</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">EXPAND YOUR COLLECTION</p>
+          <h2 id="modal-title">Add a game</h2>
+        </div>
+        <button class="close-btn" id="close-modal" aria-label="Close">×</button>
+      </div>
+      <form id="game-form">
+        <label>Game name
+          <input id="game-name" type="text" placeholder="e.g. Resident Evil 2" maxlength="45" required>
+        </label>
+        <div class="form-row">
+          <label>Genre
+            <select id="game-genre" required>
+              <option value="">Choose genre</option>
+              <option>Action</option><option>Adventure</option><option>Horror</option>
+              <option>RPG</option><option>Racing</option><option>Sports</option>
+              <option>Strategy</option><option>FPS</option><option>Soulsborne</option><option>Other</option>
+            </select>
+          </label>
+          <label>Platform
+            <select id="game-platform" required>
+              <option value="">Choose platform</option>
+              <option>PC</option><option>PlayStation</option><option>Xbox</option>
+              <option>Nintendo</option><option>Mobile</option><option>Other</option>
+            </select>
+          </label>
+        </div>
+        <label>Status
+          <select id="game-status" required>
+            <option value="wishlist">Want to Play</option>
+            <option value="playing">Playing</option>
+            <option value="completed">Completed</option>
+          </select>
+        </label>
+        <p class="form-error" id="form-error" aria-live="polite"></p>
+        <button class="primary-btn submit-btn" type="submit">Add to library</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="Tracker.js"></script>
+</body>
+</html>
